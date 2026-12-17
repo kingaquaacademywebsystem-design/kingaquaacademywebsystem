@@ -12,7 +12,9 @@ function resolveBrandedOrigin(url: URL): string {
   const isLocal = url.hostname === "localhost" || url.hostname === "127.0.0.1";
   if (isLocal) return url.origin;
   if (configured && !configured.includes("localhost")) return configured;
-  if (url.hostname.endsWith(".vercel.app")) return "https://kingaquaacademy.my";
+  if (url.hostname.endsWith(".vercel.app") || url.hostname.endsWith(".onrender.com")) {
+    return "https://kingaquaacademy.my";
+  }
   return url.origin;
 }
 

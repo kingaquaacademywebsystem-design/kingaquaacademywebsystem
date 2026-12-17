@@ -3,7 +3,7 @@
 Official web portal and management system for **KingAqua Academy** (`kingaquaacademy.my` — Kencana Aqua Academy, SSM Reg. No. `NS0250087-D`).
 
 > **Transferring Ownership to Someone in the Company?**
-> Read the step-by-step **[Complete Ownership Handover Guide](./HANDOVER_GUIDE.md)** covering GitHub, Supabase (database & storage), Vercel (hosting), domain (`kingaquaacademy.my`), and SuperAdmin login transfer with zero downtime.
+> Read the step-by-step **[Complete Ownership Handover Guide](./HANDOVER_GUIDE.md)** covering GitHub, Supabase (database & storage), Render (hosting), domain (`kingaquaacademy.my`), and SuperAdmin login transfer with zero downtime.
 
 ---
 
@@ -24,7 +24,7 @@ Official web portal and management system for **KingAqua Academy** (`kingaquaaca
 - **Framework:** Next.js 16 (App Router, Turbopack), React 19, TypeScript
 - **Database, Auth & Storage:** Supabase (PostgreSQL + Auth + Storage bucket `receipts`)
 - **PDF Generation:** `@react-pdf/renderer`
-- **Hosting & Scheduled Jobs:** Vercel (`vercel.json` monthly auto-invoice cron)
+- **Hosting:** Render (`onrender.com` + custom domain `kingaquaacademy.my`)
 
 ---
 

@@ -1133,7 +1133,9 @@ export default function InvoicesClient({
       // 3. Fallback to branded masked receipt link if JSON metadata wasn't returned
       const origin = typeof window !== "undefined" ? window.location.origin : "";
       const maskedOrigin =
-        origin && !origin.includes("localhost") && origin.includes("vercel.app")
+        origin &&
+        !origin.includes("localhost") &&
+        (origin.includes("vercel.app") || origin.includes("onrender.com"))
           ? "https://kingaquaacademy.my"
           : origin;
       const isPaidStatus = inv.payment_status === "confirmed_paid";

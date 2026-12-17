@@ -1,6 +1,6 @@
 # KingAqua Academy — Complete Ownership Handover Guide
 
-This is the easiest, step-by-step tutorial to transfer **100% ownership** of the **KingAqua Academy Web System** (`kingaquaacademy.my`) — including **GitHub (code)**, **Supabase (database, user logins & uploaded files)**, **Vercel (hosting)**, **Domain (`kingaquaacademy.my`)**, and **SuperAdmin app login** — to a company account or another person in the company, with **zero downtime**.
+This is the easiest, step-by-step tutorial to transfer **100% ownership** of the **KingAqua Academy Web System** (`kingaquaacademy.my`) — including **GitHub (code)**, **Supabase (database, user logins & uploaded files)**, **Render (hosting)**, **Domain (`kingaquaacademy.my`)**, and **SuperAdmin app login** — to a company account or another person in the company, with **zero downtime**.
 
 ---
 
@@ -12,8 +12,8 @@ Think of this web system as **5 connected accounts**:
 |---|----------|------------------|----------------|
 | 1 | **GitHub** | All website source code | 3 minutes |
 | 2 | **Supabase** | Database (students, invoices, schedules), user logins, and uploaded files (receipts/PDFs/avatars) | 3 minutes |
-| 3 | **Vercel** | Live website hosting, automatic deploys, and monthly auto-invoice cron job | 5 minutes |
-| 4 | **Domain Registrar** | The `kingaquaacademy.my` web address | 5 minutes |
+| 3 | **Render** | Live website hosting (`onrender.com` / `kingaquaacademy.my`), environment secrets, and auto-deploys | 5 minutes |
+| 4 | **Domain Registrar** | The `kingaquaacademy.my` web address & DNS | 5 minutes |
 | 5 | **In-App SuperAdmin** | Admin / SuperAdmin login inside `kingaquaacademy.my` | 2 minutes |
 
 > **Golden Tip:** Do **NOT** delete anything from the old owner's accounts until the new owner has logged into everything and tested the live website!
@@ -26,7 +26,7 @@ Have the **new owner** (or a shared company email such as `kingaquaacademy@gmail
 
 1. **GitHub:** https://github.com/signup
 2. **Supabase:** https://supabase.com/dashboard/sign-up
-3. **Vercel:** https://vercel.com/signup *(tip: click **"Continue with GitHub"** using the new GitHub account from #1 — it makes Step 3 effortless!)*
+3. **Render:** https://dashboard.render.com/register *(tip: click **"GitHub"** to sign up using the new GitHub account from #1 — no SMS phone verification hassle, and it links your repository automatically!)*
 
 > **Why use a company email?** If staff ever changes in the future, the company still owns the email, so you never have to transfer accounts again.
 
@@ -81,22 +81,29 @@ Only use this if you cannot transfer the existing Supabase organization:
    - `Project URL` → `NEXT_PUBLIC_SUPABASE_URL`
    - `anon public` key → `NEXT_PUBLIC_SUPABASE_ANON_KEY`
    - `service_role` key → `SUPABASE_SERVICE_ROLE_KEY`
-6. Update those 3 values in **Vercel** (Step 3) and redeploy.
+6. Update those 3 values in **Render** (Step 3) and trigger a manual deploy.
 
 ---
 
-## Step 3: Transfer Vercel (Website Hosting & Monthly Cron Job)
+## Step 3: Transfer Render (Website Hosting)
 
 **Who does this:** New Owner (after Step 1 GitHub transfer is accepted)
 
-### Easiest Zero-Downtime Method (Import Into New Owner's Vercel Account):
+### Easiest Zero-Downtime Method (Deploy Into New Owner's Render Account):
 
-1. **Current Owner:** Open the existing project in https://vercel.com/dashboard → **Settings → Environment Variables**.
-   Copy the list of **all environment variable names and values** and share them securely with the New Owner (e.g. via password manager or private encrypted note — **never** post them in public chat or commit them to GitHub!).
-2. **New Owner:** Log in to https://vercel.com/dashboard (signed in with the new GitHub account).
-3. Click **Add New… → Project**.
-4. Select the transferred **`kingaquaacademywebsystem`** GitHub repository and click **Import**.
-5. Expand **Environment Variables** and paste every variable from the table below:
+1. **Current Owner:** Open the existing web service in https://dashboard.render.com → **Environment**.
+   Copy all **Environment Variables** and share them securely with the New Owner (e.g. via password manager or private encrypted note — **never** post them in public chat or commit them to GitHub!).
+2. **New Owner:** Log in to https://dashboard.render.com (signed in with the new GitHub account).
+3. Click **New + → Web Service**.
+4. Connect & select the transferred **`kingaquaacademywebsystem`** GitHub repository.
+5. Fill in the Service settings:
+   - **Name:** `kingaquaacademy` (or any name you prefer)
+   - **Region:** **Singapore** *(closest & fastest for Malaysia)*
+   - **Branch:** `main`
+   - **Runtime:** `Node`
+   - **Build Command:** `npm install && npm run build`
+   - **Start Command:** `npm start`
+6. Scroll down to **Environment Variables** and add every variable below:
 
 | Variable Name | Required? | What It Is / Example |
 |---------------|-----------|----------------------|
@@ -113,22 +120,25 @@ Only use this if you cannot transfer the existing Supabase organization:
 | `META_WA_ACCESS_TOKEN` | Optional | Only if using automated Meta WhatsApp Cloud API |
 | `META_WA_PHONE_NUMBER_ID` | Optional | Only if using automated Meta WhatsApp Cloud API |
 
-6. Click **Deploy** and wait ~1–2 minutes until you see **Congratulations!**.
-7. Click the temporary `*.vercel.app` preview link and test logging in!
-8. **Move the Domain (`kingaquaacademy.my`):**
-   - **Current Owner** goes to Old Vercel Project → **Settings → Domains** → removes `kingaquaacademy.my` (and `www.kingaquaacademy.my`).
-   - **New Owner** goes to New Vercel Project → **Settings → Domains** → clicks **Add** → enters `kingaquaacademy.my`.
-   - Vercel automatically verifies DNS and issues the SSL certificate within 1–5 minutes!
-9. **Verify Monthly Cron Job:**
-   - In New Vercel Project → **Settings → Cron Jobs**, confirm `/api/cron/monthly-invoice` (`1 0 1 * *`, runs on the 1st of every month at 00:01 UTC) is listed automatically from `vercel.json`.
+7. Click **Deploy Web Service** and wait ~2–4 minutes until status turns **Live** (green).
+8. Click the temporary `https://*.onrender.com` link at the top and test logging in!
+9. **Move the Custom Domain (`kingaquaacademy.my`):**
+   - **Current Owner** goes to Old Render Service → **Settings → Custom Domains** → deletes `kingaquaacademy.my` and `www.kingaquaacademy.my`.
+   - **New Owner** goes to New Render Service → **Settings → Custom Domains** → clicks **Add Custom Domain** → enters `kingaquaacademy.my` (and `www.kingaquaacademy.my` if used).
+   - Update DNS at your domain registrar (Step 4) if the target IP / CNAME shown by Render changed, then wait for **Verified & Certificate Issued** in Render.
+10. **(Optional) Monthly Auto-Invoice Cron Job:**
+    - If you want automatic monthly invoicing on the 1st of every month at 00:01 UTC (`1 0 1 * *`), either create a **Cron Job** in Render (`New + → Cron Job`) or a free scheduler (like `cron-job.org`) calling:
+      - `GET https://kingaquaacademy.my/api/cron/monthly-invoice`
+      - Header: `Authorization: Bearer <CRON_SECRET>`
 
-> **Alternative (Vercel Pro Team):** If already on a Vercel Team, simply go to **Team Settings → Members**, invite the New Owner as **Owner**, transfer billing, and remove the old owner — no re-import needed!
+> **Alternative (If Using a Render Team Workspace):** Go to **Workspace Settings → Members**, invite the New Owner as **Admin / Owner**, update billing card, and remove the old owner — no re-deploy needed!
+> **Alternative (Single-Project Render Account):** If the old owner has no other apps on their Render account, they can simply change the **Account Email**, **Linked GitHub Account**, **Password**, and **Billing Card** inside Render Account Settings directly to the company's details.
 
 ---
 
 ## Step 4: Transfer the Domain Name (`kingaquaacademy.my`)
 
-Your `.my` domain is registered with a Malaysian domain registrar (such as **Exabytes**, **Shinjiru**, **MYNIC**, **Namecheap**, or **Cloudflare**).
+Your `.my` domain is registered with a domain registrar (such as **Exabytes**, **Shinjiru**, **MYNIC**, **Namecheap**, or **Cloudflare**).
 
 1. **Find out which registrar holds `kingaquaacademy.my`** (ask the current owner for the registrar website & login).
 2. **Option 1 (Fastest — Account Handover):**
@@ -136,9 +146,9 @@ Your `.my` domain is registered with a Malaysian domain registrar (such as **Exa
 3. **Option 2 (Registrar-to-Registrar Transfer):**
    - Unlock the domain in the current registrar and request the **EPP / Auth Code**.
    - Create a company account at your preferred registrar, initiate a **Domain Transfer**, enter the EPP Code, and approve the confirmation email.
-4. **Check DNS Records** (must point to Vercel):
-   - `A` record for `@` → `76.76.21.21` (or the exact IP Vercel shows under **Settings → Domains**)
-   - `CNAME` record for `www` → `cname.vercel-dns.com`
+4. **Check DNS Records** (must match what Render shows under **Settings → Custom Domains**):
+   - Root domain `@`: `A` record (or `ALIAS`/`ANAME`) pointing to the IP Render provides
+   - `www`: `CNAME` record pointing to `<your-service-name>.onrender.com`
 
 ---
 
@@ -162,8 +172,8 @@ Your `.my` domain is registered with a Malaysian domain registrar (such as **Exa
      - **Site URL:** `https://kingaquaacademy.my`
      - **Redirect URLs:** ensure `https://kingaquaacademy.my/**` is included (so password reset links work properly).
 2. **Security Cleanup (After Everything Works):**
-   - Confirm old owner is removed from **GitHub**, **Supabase Team**, **Vercel Team/Old Project**, **Domain Registrar**, and **In-App SuperAdmin**.
-   - Optionally rotate `CRON_SECRET` in Vercel → **Settings → Environment Variables** and redeploy.
+   - Confirm old owner is removed from **GitHub**, **Supabase Team**, **Render Workspace/Old Service** (suspend/delete old Render service once live traffic is on the new one), **Domain Registrar**, and **In-App SuperAdmin**.
+   - Optionally rotate `CRON_SECRET` in Render → **Environment** and click **Save, rebuild, and deploy**.
    - Save a backup copy of all account emails & recovery codes in the company password manager (e.g. Bitwarden / 1Password / Google Password Manager).
 
 ---
@@ -177,7 +187,7 @@ Before signing off on the handover, the **New Owner** should test these 6 items 
 - [ ] **Students & Invoices** load properly (confirms Supabase database connection)
 - [ ] **Receipt PDF link** opens cleanly at `https://kingaquaacademy.my/receipt/<RECEIPT_ID>` (confirms Supabase Storage + PDF engine)
 - [ ] **Admin Payroll PDF** generates cleanly at `/admin/payroll`
-- [ ] **Code push test:** Making a tiny edit in GitHub automatically triggers a green deployment on the new Vercel dashboard
+- [ ] **Code push test:** Making a tiny edit in GitHub automatically triggers a **Live** deploy on the new Render dashboard
 
 ---
 
@@ -186,6 +196,6 @@ Before signing off on the handover, the **New Owner** should test these 6 items 
 git clone https://github.com/<NEW_USERNAME>/kingaquaacademywebsystem.git
 cd kingaquaacademywebsystem
 npm install
-# Copy .env.local.example to .env.local and fill in the values from Vercel
+# Copy .env.local.example to .env.local and fill in the values from Render
 npm run dev
 ```
