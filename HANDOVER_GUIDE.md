@@ -111,7 +111,7 @@ Only use this if you cannot transfer the existing Supabase organization:
 | `NEXT_PUBLIC_SUPABASE_URL` | **Yes** | `https://YOUR_PROJECT_ID.supabase.co` (from Supabase → Settings → API) |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | **Yes** | Supabase `anon public` key |
 | `SUPABASE_SERVICE_ROLE_KEY` | **Yes** | Supabase `service_role` secret key (server-side admin DB access) |
-| `CRON_SECRET` | **Yes** | Any long random string (protects `/api/cron/monthly-invoice`) |
+| `CRON_SECRET` | Optional | Only needed if configuring an external cron job for `/api/cron/monthly-invoice` |
 | `PAYMENT_PROVIDER` | Optional | `bank_transfer` (default) |
 | `NEXT_PUBLIC_BANK_NAME` | Optional | `Maybank` |
 | `NEXT_PUBLIC_BANK_ACCOUNT_NAME` | Optional | `KENCANA AQUA ACADEMY` |
